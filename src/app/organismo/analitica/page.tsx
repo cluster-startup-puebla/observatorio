@@ -1,12 +1,12 @@
-import { Kicker } from "@/components/landing/atoms/kicker";
+import { redirect } from "next/navigation";
+import { getDirectory } from "@/lib/memory-directory";
+import { readAccountId } from "@/lib/session";
 
 export const instant = false;
 
-export default function AnaliticaPage() {
-  return (
-    <header className="grid gap-3">
-      <Kicker>Analítica</Kicker>
-      <h1 className="text-h2 text-ink">Próximamente</h1>
-    </header>
-  );
+export default async function AnaliticaPage() {
+  const id = await readAccountId();
+  const account = id ? await getDirectory().getAccount(id) : null;
+  if (account?.orgSlug) redirect(`/${account.orgSlug}/analitica`);
+  redirect("/onboarding");
 }

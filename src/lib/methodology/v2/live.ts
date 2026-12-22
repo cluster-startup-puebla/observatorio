@@ -20,6 +20,9 @@ const INO_IDS = ["INO-01", "INO-02", "INO-03", "INO-04"];
 const COM_IDS = ["COM-01", "COM-02", "COM-03"];
 const SAT_SLOTS = [1, 2, 3, 4, 5, 6, 7];
 
+/** Los mismos grupos que puntúa esta función, para agregados del organismo. */
+export const LIVE_IDS = { estadoDerecho: ED_IDS, innovacion: INO_IDS, comercial: COM_IDS } as const;
+
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }

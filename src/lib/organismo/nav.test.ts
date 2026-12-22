@@ -6,10 +6,17 @@ import { orgLinks } from "./nav";
 describe("nav del organismo", () => {
   it("tres rutas y el home no se come al CRM", () => {
     const links = orgLinks("coparmex-puebla");
-    expect(links.map((link) => link.label)).toEqual(["Inicio", "Invitaciones", "CRM", "Contraseña"]);
+    expect(links.map((link) => link.label)).toEqual([
+      "Inicio",
+      "Analítica",
+      "Invitaciones",
+      "CRM",
+      "Contraseña",
+    ]);
     const hrefs = links.map((link) => link.href);
     expect(hrefs).toEqual([
       "/coparmex-puebla",
+      "/coparmex-puebla/analitica",
       "/coparmex-puebla/invitaciones",
       "/coparmex-puebla/crm",
       "/coparmex-puebla/seguridad",

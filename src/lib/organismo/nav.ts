@@ -5,6 +5,7 @@ export function orgLinks(slug: string, sessionSlug?: string): AdminLink[] {
   const root = sessionSlug ? sessionPiecePath(sessionSlug, slug) : `/${slug}`;
   return [
     { href: root, label: "Inicio", group: "Panel" },
+    { href: `${root}/analitica`, label: "Analítica", group: "Panel" },
     { href: `${root}/invitaciones`, label: "Invitaciones", group: "Panel" },
     { href: `${root}/crm`, label: "CRM", group: "Panel" },
     { href: `${root}/seguridad`, label: "Contraseña", group: "Seguridad" },
